@@ -1,0 +1,64 @@
+import {chromium} from 'playwright-core';
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+import {styles} from './styles.mjs';
+const app=await build({stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
+import {createRoot} from 'react-dom/client';
+import {useState} from 'react';
+import {CommentField} from './src/firingEditor';
+function Test(){
+ const [comment,save]=useState('Test'),[value,draft]=useState();
+ return <CommentField lib={{current:{id:1,comment},drafts:value===undefined?new Map():new Map([[1,value]]),draft:(_,v)=>draft(v),saveComment:t=>{save(t);draft(undefined)}}}/>;
+}
+createRoot(document.querySelector('#root')).render(<Test/>);`},jsx:'automatic',write:false,bundle:true});
+const browser=await chromium.launch({channel:'msedge',headless:true});
+try{
+ const page=await browser.newPage();
+ page.setDefaultTimeout(3000);
+ await page.setContent('<div id="root"></div>');
+ await page.addStyleTag({content:styles});
+ await page.addScriptTag({content:app.outputFiles[0].text});
+ const input=page.locator('textarea'),save=page.locator('.commit');
+ assert.equal(await input.count(),0);
+ await page.locator('.note-preview').click();
+ assert.equal(await page.locator('.full-note').innerText(),'Test');
+ await page.getByText('Redaguoti',{exact:true}).click();
+ assert.equal(await save.count(),0);
+ assert.ok((await input.boundingBox()).height>280);
+ await input.fill('Trumpas\nAntra eilutė');
+ await save.click();
+ await page.getByText('Rodyti visą').click();
+ assert.equal(await page.locator('.full-note').textContent(),'Trumpas\nAntra eilutė');
+ await page.getByText('Redaguoti',{exact:true}).click();
+ await input.fill('Viena eilutė '.repeat(3));
+ await save.click();
+ await page.setViewportSize({width:225,height:720});
+ await page.getByText('Rodyti visą').waitFor();
+ await page.setViewportSize({width:1280,height:720});
+ await page.getByText('Rodyti visą').waitFor({state:'hidden'});
+ await page.locator('.note-edit').click();
+ const long='Bandymas su glazūra. '.repeat(40);
+ await input.fill(long);
+ await save.click();
+ await page.locator('.note-modal').waitFor({state:'hidden'});
+ assert.ok(await page.locator('.note-preview span').evaluate(e=>e.scrollWidth>e.clientWidth&&e.clientHeight<24));
+ assert.ok((await page.locator('.note-preview span').boundingBox()).width<=240);
+ await page.getByText('Rodyti visą').waitFor();
+ await page.locator('.note-preview').click();
+ assert.equal(await page.locator('.full-note').textContent(),long);
+ await page.keyboard.press('Escape');
+ await page.locator('.note-edit').click();
+ await input.fill('Atšaukti');
+ await page.keyboard.press('Escape');
+ await page.locator('.note-edit').click();
+ assert.equal(await input.inputValue(),long);
+ await input.fill('');
+ await save.click();
+ await page.getByText('Pridėti komentarą').waitFor();
+ await page.locator('.note-preview').click();
+ await input.fill('Naujas');
+ await input.press('Control+Enter');
+ await page.locator('.note-modal').waitFor({state:'hidden'});
+ assert.equal(await page.locator('.note-preview span').innerText(),'Naujas');
+ console.log('Comment UI OK');
+}finally{await browser.close()}
