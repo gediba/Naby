@@ -1,4 +1,4 @@
-# Naby v0.1.1
+# Naby v0.1.2
 
 [English](#english) · [Lietuviškai](#lt) · [License / Licencija](LICENSE)
 
@@ -38,7 +38,7 @@ To build a portable executable, run `npm run tauri build`. The output is `src-ta
 - Export the firing summary and chart as a PNG image.
 - Create, restore and merge database backups.
 
-**Your data** · Naby stores your firing history and settings in `Naby.db` next to `Naby.exe`. To move your history, close Naby and copy both files. To share the app without your data, send only the executable and the [license](LICENSE).
+**Your data** · Naby stores your firing history and settings in `Naby.db` next to `Naby.exe`. To move your history, close Naby and copy both files. To share the app without your data, send only the executable. The full [license](LICENSE) is included under **Settings → About Naby → License**.
 
 **License** · You may use and modify Naby for any purpose, including commercial work. You may share original or modified copies free of charge under the [Naby Free Distribution License v1.0](LICENSE). Commercial distribution is prohibited.
 
@@ -84,7 +84,7 @@ Jei nori sukurti atskirą vykdomąjį failą, paleisk `npm run tauri build`. Jį
 - Išsaugoti degimo suvestinę ir grafiką PNG formatu.
 - Kurti, atkurti ir sujungti atsargines duomenų bazės kopijas.
 
-**Tavo duomenys** · Degimų istorija ir nustatymai saugomi faile `Naby.db` šalia `Naby.exe`. Perkeldamas istoriją uždaryk programą ir nukopijuok abu failus. Jei daliniesi programa be savo duomenų, perduok tik `Naby.exe` ir [licenciją](LICENSE).
+**Tavo duomenys** · Degimų istorija ir nustatymai saugomi faile `Naby.db` šalia `Naby.exe`. Perkeldamas istoriją uždaryk programą ir nukopijuok abu failus. Jei daliniesi programa be savo duomenų, perduok tik `Naby.exe`. Visą [licenciją](LICENSE) rasi skiltyje **Nustatymai → Apie Naby → Licencija**.
 
 **Licencija** · „Naby“ galima naudoti ir keisti bet kokiais tikslais, įskaitant komercinę veiklą. Originalią ir pakeistas versijas galima nemokamai platinti pagal [„Naby Free Distribution License v1.0“](LICENSE) sąlygas. Komercinis platinimas draudžiamas.
 

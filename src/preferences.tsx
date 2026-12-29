@@ -6,6 +6,7 @@ import {FolderSettings} from './inbox';
 import {defaultPalette,shade} from './tags';
 import type {TagRow} from './settings';
 import type {Library} from './library';
+import licenseText from '../LICENSE?raw';
 
 function Contact(){
   const {app}=useMessages();
@@ -43,6 +44,7 @@ export function Settings({lib:l}:{lib:Library}){
   const {app,detail:d,preferences:s,comparison,locale,transfer:t,native}=useMessages();
   const decimal=new Intl.NumberFormat(locale,{useGrouping:false,maximumFractionDigits:20});
   const dialog=useRef<HTMLDialogElement>(null);
+  const licenseDialog=useRef<HTMLDialogElement>(null);
   const confirmation=useRef<HTMLDialogElement>(null);
   const tagDialog=useRef<HTMLDialogElement>(null);
   const [pendingTag,setPendingTag]=useState<{index:number;name:string;count:number}>();
@@ -177,7 +179,11 @@ export function Settings({lib:l}:{lib:Library}){
       </form>
       {section==='about'&&<section className="about-naby">
         <h2>Naby</h2>
-        <p>{app.version} {l.profiles.info?.[0]}</p>
+        <p>{app.version} {l.profiles.info?.[0]} <button type="button" className="add-tag" onClick={()=>{
+          const modal=licenseDialog.current!;
+          modal.showModal();
+          modal.querySelector('pre')!.scrollTop=0;
+        }}>{app.license}</button></p>
         <Contact/>
         <h3>{app.controllers}</h3><p>{app.support}</p>
         <h3>{app.database}</h3><code>{l.profiles.info?.[1]}</code>
@@ -208,6 +214,11 @@ export function Settings({lib:l}:{lib:Library}){
         </button>
       </div>
       </div>
+    </dialog>
+    <dialog ref={licenseDialog} className="preferences license-dialog" aria-labelledby="license-title">
+      <h2 id="license-title">{app.license}</h2>
+      <pre tabIndex={0}>{licenseText}</pre>
+      <div className="labels"><button type="button" onClick={()=>licenseDialog.current?.close()}>{d.close}</button></div>
     </dialog>
     <dialog ref={tagDialog} className="preferences confirm-tag" aria-labelledby="delete-tag-title">
       <h2 id="delete-tag-title">{s.confirmTag.replace('{name}',()=>pendingTag?.name??'')}</h2>

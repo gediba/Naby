@@ -131,6 +131,7 @@
     "copy": "Copy email address",
     "copied": "Copied",
     "manual": "Press Ctrl+C",
+    "license": "License",
     "version": "Version",
     "database": "Database",
     "controllers": "Controllers",

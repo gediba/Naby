@@ -100,12 +100,13 @@ console.log('Heating tests OK',metrics(a),metrics(b));
 files.push(['DIFFERENT_TYPE.csv',files[0][1]],['PARTIAL.csv',files[0][1].replace('4;1;20;620;4;0;150','4;1;20;620;5;0;120')]);
 files.push(['SAME.csv',files[0][1]],['NO_MATCH.csv',files[3][1]]);
 const app=await build({entryPoints:['src/main.tsx'],bundle:true,jsx:'automatic',write:false,loader:{'.css':'empty','.svg':'dataurl'},plugins:[{name:'mock',setup(b){
+ b.onLoad({filter:/LICENSE$/},()=>({contents:fs.readFileSync('LICENSE','utf8'),loader:'text'}));
  b.onResolve({filter:/^@tauri-apps\/api\/core$/},()=>({path:'mock',namespace:'mock'}));
  b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:`
  export const isTauri=()=>true;
  export async function invoke(cmd,p){
    if(cmd==='remember_kiln'){window.remembered=p.kiln;return}
-   if(cmd==='app_info')return ['0.1.1','test.db',window.remembered??null];
+   if(cmd==='app_info')return ['0.1.2','test.db',window.remembered??null];
    if(cmd==='export_png'){window.png=p.bytes;return true}
    if(cmd==='language')return window.language=p.value??window.language??'lt';
    if(cmd==='csv_location')return {path:'USB',auto:true};
@@ -285,6 +286,10 @@ try{
  const prefs=page.locator('.settings-panel');
  await prefs.locator('[data-section=about]').click();
  await prefs.getByText('test.db',{exact:true}).waitFor();
+ await prefs.getByRole('button',{name:'License',exact:true}).click();
+ const licenseDialog=page.locator('.license-dialog');
+ assert.equal(await licenseDialog.locator('pre').textContent(),fs.readFileSync('LICENSE','utf8'));
+ await licenseDialog.getByRole('button',{name:'Close'}).click();
  await prefs.getByText('keramika@laukys.lt',{exact:true}).waitFor();
  await prefs.getByRole('button',{name:'Copy email address'}).click();
  assert.equal(await page.evaluate(()=>getSelection().toString()),'keramika@laukys.lt');

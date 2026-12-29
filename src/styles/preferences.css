@@ -207,4 +207,6 @@
 .about-contact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .about-naby code{display:block;user-select:all;overflow-wrap:anywhere;background:var(--surface);padding:10px;border-radius:8px}
 .preferences .about-naby h3{margin:18px 0 6px;font-size:16px}
+.preferences.license-dialog{width:min(720px,92vw)}
+.license-dialog pre{max-height:58vh;overflow:auto;white-space:pre-wrap;user-select:text;font:inherit;font-size:15px;line-height:1.55}
 .settings-actions button[hidden]{display:none}
