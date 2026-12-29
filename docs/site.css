@@ -75,3 +75,12 @@ aside b{background:#196e63;color:white;border-radius:50%;min-width:30px;height:3
 @media(max-width:850px){aside{grid-template-columns:1fr}
 article h2{font-size:29px}
 }
+.contact { display:flex; align-items:center; gap:4px; position:relative }
+.contact .short { display:none }
+.contact button { background:none; border:0; color:#166c64; cursor:pointer; padding:8px; line-height:0; border-radius:6px }
+.contact button:hover { background:#e5f3ee }
+.contact [role=status] { position:absolute; top:100%; right:0; color:#166c64; font-size:13px }
+@media(max-width:600px){
+  .contact .short { display:inline }
+  .contact .email, .contact button { display:none }
+}

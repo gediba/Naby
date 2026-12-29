@@ -11,7 +11,16 @@
 <header>
   <img src="assets/naby.svg" alt="Naby">
   <nav>
-    <a href="mailto:keramika@laukys.lt">Susisiekti</a>
+    <div class="contact">
+      <a href="mailto:keramika@laukys.lt"><span class="short">Susisiekti</span><span class="email">keramika@laukys.lt</span></a>
+      <button type="button" aria-label="Kopijuoti adresą" title="Kopijuoti adresą" data-done="Nukopijuota" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>
+        </svg>
+      </button>
+      <span role="status"></span>
+    </div>
+    <script defer src="contact.js"></script>
     <div class="languages">
       <a lang="lt" href="index.html" aria-current="page">LT</a>
       <a lang="en" href="en.html">EN</a>
