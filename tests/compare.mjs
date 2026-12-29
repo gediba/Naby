@@ -105,7 +105,7 @@ const app=await build({entryPoints:['src/main.tsx'],bundle:true,jsx:'automatic',
  export const isTauri=()=>true;
  export async function invoke(cmd,p){
    if(cmd==='remember_kiln'){window.remembered=p.kiln;return}
-   if(cmd==='app_info')return ['0.1.0','test.db',window.remembered??null];
+   if(cmd==='app_info')return ['0.1.1','test.db',window.remembered??null];
    if(cmd==='export_png'){window.png=p.bytes;return true}
    if(cmd==='language')return window.language=p.value??window.language??'lt';
    if(cmd==='csv_location')return {path:'USB',auto:true};
@@ -285,6 +285,9 @@ try{
  const prefs=page.locator('.settings-panel');
  await prefs.locator('[data-section=about]').click();
  await prefs.getByText('test.db',{exact:true}).waitFor();
+ await prefs.getByText('keramika@laukys.lt',{exact:true}).waitFor();
+ await prefs.getByRole('button',{name:'Copy email address'}).click();
+ assert.equal(await page.evaluate(()=>getSelection().toString()),'keramika@laukys.lt');
  await page.locator('[data-section=import]').click();
  await prefs.getByText('CSV folder',{exact:true}).waitFor();
  await page.locator('[data-section=backup]').click();

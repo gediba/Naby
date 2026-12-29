@@ -7,6 +7,29 @@ import {defaultPalette,shade} from './tags';
 import type {TagRow} from './settings';
 import type {Library} from './library';
 
+function Contact(){
+  const {app}=useMessages();
+  const [result,setResult]=useState<'copied'|'manual'>();
+  const email='keramika@laukys.lt';
+  return <>
+    <h3>{app.contact}</h3>
+    <div className="about-contact">
+      <code>{email}</code>
+      <button type="button" className="toggle" onClick={async e=>{
+        const address=e.currentTarget.previousElementSibling!;
+        try{
+          await navigator.clipboard.writeText(email);
+          setResult('copied');
+        }catch{
+          window.getSelection()?.selectAllChildren(address);
+          setResult('manual');
+        }
+      }}>{app.copy}</button>
+      <span role="status">{result&&app[result]}</span>
+    </div>
+  </>;
+}
+
 const sections=[
   ['kiln','M5 3h14a2 2 0 0 1 2 2v15H3V5a2 2 0 0 1 2-2ZM3 8h18M7 5.5h2M7 20v-6a5 5 0 0 1 10 0v6'],
   ['tags','M3 3h9l10 10-9 9L3 12ZM9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0'],
@@ -155,6 +178,7 @@ export function Settings({lib:l}:{lib:Library}){
       {section==='about'&&<section className="about-naby">
         <h2>Naby</h2>
         <p>{app.version} {l.profiles.info?.[0]}</p>
+        <Contact/>
         <h3>{app.controllers}</h3><p>{app.support}</p>
         <h3>{app.database}</h3><code>{l.profiles.info?.[1]}</code>
         <h3>{app.calculation}</h3><p>{app.estimate}</p>

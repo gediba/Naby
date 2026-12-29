@@ -1,4 +1,4 @@
-# Naby v0.1
+# Naby v0.1.1
 
 [English](#english) · [Lietuviškai](#lt) · [License / Licencija](LICENSE)
 
