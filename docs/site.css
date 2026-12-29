@@ -33,6 +33,12 @@ nav a[aria-current]{color:#163735;font-weight:700}
 .languages{display:flex;gap:14px;color:#627775}
 .cta:hover{background:#104f49}
 footer a{white-space:nowrap}
+@media(min-width:1400px){
+ body{--gutter:max(6%, (100% - 1360px) / 2)}
+ header,footer{margin-inline:var(--gutter)}
+ main,.features{padding-inline:var(--gutter)}
+ main{background:linear-gradient(114deg,#fafcfb calc(50% - 240px),#d1ebe5 calc(50% + 810px))}
+}
 @media(max-width:1100px){
  h1{font-size:45px}
  main{grid-template-columns:42% 55%}
