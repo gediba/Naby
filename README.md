@@ -42,7 +42,7 @@ To build a portable executable, run `npm run tauri build`. The output is `src-ta
 
 **License** · You may use and modify Naby for any purpose, including commercial work. You may share original or modified copies free of charge under the [Naby Free Distribution License v1.0](LICENSE). Commercial distribution is prohibited.
 
-**Questions and suggestions** · [naby@laukys.lt](mailto:naby@laukys.lt)
+**Questions and suggestions** · [keramika@laukys.lt](mailto:keramika@laukys.lt)
 
 ---
 
@@ -88,4 +88,4 @@ Jei nori sukurti atskirą vykdomąjį failą, paleisk `npm run tauri build`. Jį
 
 **Licencija** · „Naby“ galima naudoti ir keisti bet kokiais tikslais, įskaitant komercinę veiklą. Originalią ir pakeistas versijas galima nemokamai platinti pagal [„Naby Free Distribution License v1.0“](LICENSE) sąlygas. Komercinis platinimas draudžiamas.
 
-**Klausimai ir pasiūlymai** · [naby@laukys.lt](mailto:naby@laukys.lt)
+**Klausimai ir pasiūlymai** · [keramika@laukys.lt](mailto:keramika@laukys.lt)
